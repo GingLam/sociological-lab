@@ -224,6 +224,36 @@ body {
   height: auto;
 }
 
+/* 简历中的 LaTeX 标识直接排版，避免为一个标识下载完整数学引擎。 */
+.latex-logo {
+  display: inline-block;
+  font-family: "Times New Roman", serif;
+  font-size: 1.12em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.latex-logo .latex-a {
+  display: inline-block;
+  font-size: .75em;
+  margin-left: -.42em;
+  margin-right: -.18em;
+  vertical-align: .34em;
+}
+.latex-logo .latex-e {
+  display: inline-block;
+  margin-left: -.16em;
+  margin-right: -.12em;
+  vertical-align: -.22em;
+}
+.js-music-playlist { min-height: 90px; }
+.music-playlist-retry {
+  background: transparent;
+  border: 1px solid #888;
+  color: inherit;
+  cursor: pointer;
+  padding: .5em 1em;
+}
+
 /* 仅简介页隐藏音乐播放器下方的文章页脚分割线。 */
 .post-content.hide-footer-line .post-footer > hr {
   display: none;

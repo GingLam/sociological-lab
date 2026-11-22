@@ -1,5 +1,6 @@
-<script type="module" src="{{ "js/stata-highlight.js" | relURL }}"></script>
-<script type="module" src="{{ "js/spss-highlight.js" | relURL }}"></script>
-<script src="{{ "js/footer-ui.js" | relURL }}" defer></script>
-<script src="{{ "js/music-playlist.js" | relURL }}" defer></script>
-<script src="{{ "js/page-view.js" | relURL }}" defer></script>
+{{/* Content fingerprints keep assets cached across unrelated article updates. */}}
+{{ $scripts := slice "footer-ui.js" "page-view.js" }}
+{{ range $scripts }}
+  {{ $resource := resources.FromString (printf "js/%s" .) (readFile (printf "static/js/%s" .)) | minify | fingerprint "sha256" }}
+  <script src="{{ $resource.RelPermalink }}" defer></script>
+{{ end }}

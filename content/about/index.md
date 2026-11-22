@@ -4,7 +4,6 @@ title: "林景 Jing LIN"
 date: 2022-06-09T20:12:52+08:00
 lastmod: 2022-06-09T20:12:52+08:00
 
-math: mathjax
 tocnumber: false
 sidebaroverviewonly: true
 hidefooterline: true
@@ -17,7 +16,7 @@ url: about.html
 ---
 
 <figure class="about-profile-photo">
-  <img src="/imgs/personal.jpg" alt="林景个人照片" loading="eager" decoding="async">
+  <img src="/imgs/personal.webp" alt="林景个人照片" width="350" height="281" loading="eager" decoding="async" fetchpriority="high">
 </figure>
 
 工作邮箱：linjing [AT] nufe.edu.cn<br>
@@ -95,7 +94,7 @@ url: about.html
 
 ## 统计技术
 
-- R，Stata，QGIS，UCINET，NetLogo，\\(\\LaTeX\\)
+- R，Stata，QGIS，UCINET，NetLogo，<span class="latex-logo" aria-label="LaTeX">L<span class="latex-a">A</span>T<span class="latex-e">E</span>X</span>
 
 ## 软件开发
 

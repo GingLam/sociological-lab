@@ -18,8 +18,8 @@ function highlightStataBlocks() {
 }
 
 // NexT 在 DOMContentLoaded 阶段创建标题栏；Stata 高亮随后执行，避免干扰其语言类检测。
-if (document.readyState === 'complete') {
-  highlightStataBlocks();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', highlightStataBlocks, { once: true });
 } else {
-  window.addEventListener('load', highlightStataBlocks, { once: true });
+  highlightStataBlocks();
 }

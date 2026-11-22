@@ -4,7 +4,11 @@
   {{- errorf "Music playlist %q was not found" $playlistName -}}
 {{- end -}}
 
+{{- $player := index .Site.Data.resources.plugins.music.js 0 -}}
+{{- $router := .Page.Scratch.Get "router" -}}
 <div class="js-music-playlist"
+  data-player-js="{{ partial "_funs/get_cdn_res.html" (dict "res" $player "router" $router "vendor" .Site.Params.vendors.plugins) }}"
+  data-player-css="{{ partial "_funs/get_cdn_res.html" (dict "res" .Site.Data.resources.plugins.music.css "router" $router "vendor" .Site.Params.vendors.plugins) }}"
   data-autoplay="{{ .Get "autoplay" | default "false" }}"
   data-list-folded="{{ .Get "list-folded" | default "false" }}"
   data-list-max-height="{{ .Get "list-max-height" | default "180" }}"
@@ -16,4 +20,4 @@
   <script class="music-playlist-data" type="application/json">{{ $tracks | jsonify | safeHTML }}</script>
 </div>
 
-{{- .Page.Store.SetInMap "scParams" "music" true -}}
+{{- .Page.Store.Set "localPlaylist" true -}}

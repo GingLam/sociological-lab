@@ -4,6 +4,16 @@
   {{ partial "_funs/get_plugin.html" (dict "ctx" . "class" "others" "plugin" "clipboard.js") }}
 {{ end }}
 
+{{/* Page-specific entry points cannot live inside the globally cached footer. */}}
+{{ if .Store.Get "localPlaylist" }}
+  {{ $player := resources.FromString "js/music-playlist.js" (readFile "static/js/music-playlist.js") | minify | fingerprint "sha256" }}
+  <script src="{{ $player.RelPermalink }}" defer></script>
+{{ end }}
+{{ if or $isPostList (and .IsHome (ne .Site.Language.Lang "zh-cn")) (.Store.Get "codeblock") }}
+  {{ $entry := resources.FromString "js/code-highlight.js" (readFile "static/js/code-highlight.js") | minify | fingerprint "sha256" }}
+  <script type="module" src="{{ $entry.RelPermalink }}"></script>
+{{ end }}
+
 {{/* 其余按页插件仍只在独立内容页加载。 */}}
 {{ if .IsPage }}
 

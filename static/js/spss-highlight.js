@@ -18,8 +18,8 @@ function highlightSpssBlocks() {
 }
 
 // NexT 先创建代码标题栏，再执行高亮，避免工具栏误判语言类名。
-if (document.readyState === "complete") {
-  highlightSpssBlocks();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", highlightSpssBlocks, { once: true });
 } else {
-  window.addEventListener("load", highlightSpssBlocks, { once: true });
+  highlightSpssBlocks();
 }

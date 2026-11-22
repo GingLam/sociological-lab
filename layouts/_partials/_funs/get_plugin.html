@@ -1,0 +1,5 @@
+{{- $pluginPath := printf "js/3rd/%s/%s" .class .plugin -}}
+{{- $plugin := resources.Get $pluginPath | resources.ExecuteAsTemplate (printf "js/%s" .plugin) .ctx -}}
+{{- if hugo.IsProduction }}{{ $plugin = $plugin | minify }}{{ end -}}
+{{- $plugin = $plugin | fingerprint "sha256" -}}
+<script src="{{ $plugin.RelPermalink }}" defer></script>

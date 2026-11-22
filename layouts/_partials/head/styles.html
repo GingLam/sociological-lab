@@ -1,0 +1,53 @@
+<!-- Plugin style files -->
+{{ $cssRes := .Site.Data.resources.css }}
+{{ $vendor := .Site.Params.vendors.plugins }}
+{{ $router := .Scratch.Get "router" }}
+
+{{ range $css := $cssRes }}
+  {{ if or (ne .name "animate.css") $.Site.Params.motion.enable }}
+  {{ $pluginCss := partial "_funs/get_cdn_res.html" (dict "res" . "vendor" $vendor "router" $router) }}
+  <link type="text/css" rel="stylesheet" href="{{ $pluginCss }}" />
+  {{ end }}
+{{ end }}
+
+<!-- Main Style file -->
+{{ $scss := resources.Get "css/main.scss" }}
+{{ $scss = $scss | resources.ExecuteAsTemplate "main.scss" .  }}
+{{ $css := $scss | toCSS (dict "targetPath" "/css/main.css" "outputStyle" "expanded") }}
+{{ if hugo.IsProduction }}
+{{ $css = $css | minify }}
+{{ end }}
+{{ $css = $css | fingerprint "sha256" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+
+<!-- Extend Style  -->
+<style type="text/css">
+  .post-footer hr:after {
+    content: "{{ .Site.Params.postFooter.endLineTip }}";
+  }
+
+  .flinks-list-footer hr:after {
+    content: "{{ .Site.Params.postFooter.endLineTip }}";
+  }
+
+  {{ $scParam := .Store.Get "scParams" }}
+  {{ if $scParam.mermaid }}
+  .post-block .post-body .mermaid {
+    background: var(--highlight-foreground);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  {{ end }}
+</style>
+
+<!-- Custom Style file -->
+{{ $custom := .Scratch.Get "style" }}
+{{ if $custom }}
+{{ $customFile := printf "static%s" $custom }}
+{{ if fileExists $customFile }}
+  {{ $resource := resources.FromString (strings.TrimPrefix "/" $custom) (readFile $customFile) | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $resource.RelPermalink }}">
+{{ else }}
+  <link rel="stylesheet" href="{{ $custom }}">
+{{ end }}
+{{ end }}

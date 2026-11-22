@@ -617,7 +617,7 @@ params:
     readTime: true
     # 是否开启评论数显示
     comments: 
-      enable: true
+      enable: false
       # 评论统计插件，暂只支持waline | waline3 | twikoo
       # Comment counter plugin, only support waline | waline3 | twikoo
       plugin: waline
@@ -1260,7 +1260,7 @@ params:
   # Use Animate.css to animate everything.
   # For more information: https://animate.style
   motion:
-    enable: true
+    enable: false
     async: true
     transition:
       postBlock: fadeIn

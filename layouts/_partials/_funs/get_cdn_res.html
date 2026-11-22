@@ -1,0 +1,13 @@
+{{/* Local libraries must use the current origin on both public domains. */}}
+{{- $fmt := "%s/%s@%s/%s" -}}
+{{- $npm := .res.name -}}
+{{- $file := .res.file -}}
+{{- if ne .router.type "nodejs" -}}
+  {{- $file = replaceRE `(dist|lib|source\/js)\/` "" .res.file -}}
+  {{- $fmt = "%s/%s/%s/%s" -}}
+{{- else -}}
+  {{- with .res.alias }}{{ $npm = . }}{{ end -}}
+{{- end -}}
+{{- $base := .router.url -}}
+{{- if eq .vendor "local" }}{{ $base = "/js/3rd" }}{{ end -}}
+{{- return (printf $fmt $base $npm .res.version $file) -}}
