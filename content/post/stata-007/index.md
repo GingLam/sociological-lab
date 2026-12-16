@@ -1,6 +1,6 @@
 ---
 title: HAPC模型的SAS与Stata转换
-date: '2023-06-07T17:24:00+08:00'
+date: '2022-05-15T11:49:31+08:00'
 lastmod: '2023-06-07T17:24:00+08:00'
 categories:
 - 软件应用-Stata

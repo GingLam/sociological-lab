@@ -1,6 +1,6 @@
 ---
 title: Mundlak Model, Chamberlain Model & Hybrid Model | Stata
-date: '2023-06-07T17:24:00+08:00'
+date: '2022-12-11T10:16:05+08:00'
 lastmod: '2023-06-07T17:24:00+08:00'
 categories:
 - 软件应用-Stata

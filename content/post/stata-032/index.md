@@ -1,6 +1,6 @@
 ---
 title: FE、TDFE、TD-FEGS | Stata
-date: '2023-06-07T17:24:00+08:00'
+date: '2021-06-14T18:02:31+08:00'
 lastmod: '2023-06-07T17:24:00+08:00'
 categories:
 - 软件应用-Stata
