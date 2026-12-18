@@ -19,7 +19,8 @@
 {{ $config := resources.Get "js/config.js" }}
 {{ $utils := resources.Get "js/utils.js" }}
 {{ $boot := resources.Get "js/next-boot.js" }}
-{{ $nextjs := slice $config $utils $boot }}
+{{ $navigation := resources.Get "js/site-navigation.js" }}
+{{ $nextjs := slice $config $utils $navigation $boot }}
 
 {{/* Animation scripts */}}
 {{ if .Site.Params.motion.enable }}
@@ -101,6 +102,8 @@
 {{/* Search engin scripts */}}
 {{ if .Site.Params.localSearch.enable }}
 {{ $search := resources.Get "js/3rd/search/local.js" }}
+  {{/* 搜索面板切换时即可输入，避免主题延时聚焦在关闭后抢回焦点。 */}}
+  {{ $search = resources.FromString "js/site-search.js" (replace $search.Content "setTimeout(() => input.focus(), 500);" "input.focus({ preventScroll: true });") }}
 {{ $nextjs = $nextjs | append $search }}
 {{ end }}
 {{ if .Site.Params.algoliaSearch.enable }}
