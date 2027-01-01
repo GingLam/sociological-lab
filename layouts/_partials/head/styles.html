@@ -45,7 +45,9 @@
 {{ if $custom }}
 {{ $customFile := printf "static%s" $custom }}
 {{ if fileExists $customFile }}
-  {{ $resource := resources.FromString (strings.TrimPrefix "/" $custom) (readFile $customFile) | minify | fingerprint "sha256" }}
+  {{/* Keep both layers in the same fingerprinted stylesheet. */}}
+  {{ $base := resources.FromString "css/site-base.css" (readFile $customFile) }}
+  {{ $resource := slice $base (resources.Get "css/reading.css") | resources.Concat (strings.TrimPrefix "/" $custom) | minify | fingerprint "sha256" }}
   <link rel="stylesheet" href="{{ $resource.RelPermalink }}">
 {{ else }}
   <link rel="stylesheet" href="{{ $custom }}">
