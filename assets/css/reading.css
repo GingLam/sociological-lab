@@ -399,7 +399,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .main .main-inner > .post-block { padding: 24px var(--pad); }
   .posts-expand .post-title, .posts-expand .post-header > h1, .flinks-block .flinks-header { font-size: 22px; }
   .posts-expand .post-meta-container { font-size: 12px; margin-top: 8px; }
-  .post-content:has(.about-profile-photo) .post-header .post-title { text-align: center; }
+  .post-content:has(.about-profile-photo) .post-header .post-title { font-size: 22px; text-align: center; }
   .post-content:has(.about-profile-photo) .post-meta-container { justify-content: center; }
   .about-profile-photo { max-width: 272px; margin: 0 auto 20px; }
   .about-profile-photo + p { font-size: clamp(14px, 3.6vw, 15px); text-wrap: balance; }
