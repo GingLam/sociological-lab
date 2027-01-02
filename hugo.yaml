@@ -264,10 +264,20 @@ menus:
       pageRef: /categories/社科研究记录
       weight: 9
       parent: example
+    - identifier: visualstat
+      name: 统计学可视化
+      url: https://visualstat.netlify.app/
+      weight: 10
+      parent: example
+    - identifier: swkao
+      name: 教学题库系统
+      url: https://swkao.cn/
+      weight: 11
+      parent: example
     - identifier: system-archive
       name: 系统存档
       pageRef: /categories/系统存档
-      weight: 10
+      weight: 12
       parent: example
     #  - identifier: commonweal
     #   name: 公益 404
