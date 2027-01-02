@@ -323,10 +323,11 @@ params:
   # 不同尺寸站点图标
   # Different size of favicon
   favicon:
-    icon: /imgs/icons/favicon.ico
-    small: /imgs/icons/favicon_16x16_next.png
-    medium: /imgs/icons/favicon_32_32_next.png
-    appleTouchIcon: /imgs/icons/apple_touch_icon_next.png
+    icon: /favicon.ico
+    svg: /img/lin.svg
+    small: /img/lin-16.png
+    medium: /img/lin-32.png
+    appleTouchIcon: /img/apple-touch-icon.png
 
   # 自定义 Logo （目前只支持 Mist 页面模式）
   # Custom Logo (Warning: Only support scheme Mist)

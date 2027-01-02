@@ -7,6 +7,7 @@
   <link rel="shortcut icon" href="/img/favicon.ico">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="apple-touch-icon-precomposed" href="/img/apple-touch-icon.png">
+  {{ with .Site.Params.favicon.svg }}<link rel="icon" type="image/svg+xml" sizes="any" href="{{ . }}">{{ end }}
   <style>
     body { margin: 0; background: #e5e5e5; color: #222; font: 15px/1.6 system-ui,sans-serif; }
     #public_page { width: 100%; min-height: 100vh; }
